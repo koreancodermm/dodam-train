@@ -1,0 +1,44 @@
+name: 도담 학습
+# 시작: Actions 탭 → "도담 학습" → Run workflow (또는 Claude에게 "학습 시작해"라고 말하기)
+# 학습 설정(config.json, 자료, 시작 신경망)은 먼저 `python3 fed.py setup ...`으로 올려 둔다.
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: '일꾼 수 (config.json의 workers와 같게)'
+        default: '5'
+      start:
+        description: '대장이 이어서 시작할 바퀴 (처음이면 0)'
+        default: '0'
+permissions:
+  contents: write
+concurrency:
+  group: dodam-train
+  cancel-in-progress: false
+jobs:
+  boss:
+    name: 대장 (합치기)
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: 깃허브에 올릴 권한 설정
+        run: git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
+      - run: pip install numpy
+      - name: 합치기
+        run: FEDWAIT=20 FEDSTART=${{ inputs.start }} python3 fed.py boss --repo ${{ github.repository }}
+  worker:
+    name: 일꾼 ${{ matrix.id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(format('[{0}]', join(fromJSON(format('[{0}]', inputs.workers == '1' && '0' || inputs.workers == '2' && '0,1' || inputs.workers == '3' && '0,1,2' || inputs.workers == '4' && '0,1,2,3' || inputs.workers == '6' && '0,1,2,3,4,5' || '0,1,2,3,4')), ','))) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 깃허브에 올릴 권한 설정
+        run: git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
+      - run: pip install numpy jax optax
+      - name: 학습
+        run: FEDWAIT=20 python3 fed.py worker --repo ${{ github.repository }} --id ${{ matrix.id }}
