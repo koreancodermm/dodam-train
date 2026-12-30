@@ -81,8 +81,9 @@ def setup(a):
     M=pickle.load(open(a.init,'rb'));save(M,os.path.join(WD,pn('global_r0.npz.gz')));up(a.repo,os.path.join(WD,pn('global_r0.npz.gz')))
     raw=open(a.data,'rb').read();open(os.path.join(WD,pn('data.json.gz')),'wb').write(gzip.compress(raw,6));up(a.repo,os.path.join(WD,pn('data.json.gz')))
     open(os.path.join(WD,pn('vocab.json')),'wb').write(open(a.vocab,'rb').read());up(a.repo,os.path.join(WD,pn('vocab.json')))
-    cfg={'run':PFX,'D':a.D,'L':a.L,'H':a.H,'T':192,'lr':a.lr,'workers':a.workers,'rounds':a.rounds,'steps':a.steps,'bs':64}
-    open(os.path.join(WD,'config.json'),'w').write(json.dumps(cfg));up(a.repo,os.path.join(WD,'config.json'));open(os.path.join(WD,pn('config.json')),'w').write(json.dumps(cfg));up(a.repo,os.path.join(WD,pn('config.json')));print('준비 끝',cfg)
+    cfg={'run':PFX,'D':a.D,'L':a.L,'H':a.H,'T':int(os.environ.get('FEDT',192)),'lr':a.lr,'workers':a.workers,'rounds':a.rounds,'steps':a.steps,'bs':int(os.environ.get('FEDBS',64)),'cx':int(os.environ.get('FEDCX',40))}
+    if not os.environ.get('FEDNOCFG'):open(os.path.join(WD,'config.json'),'w').write(json.dumps(cfg));up(a.repo,os.path.join(WD,'config.json'))
+    open(os.path.join(WD,pn('config.json')),'w').write(json.dumps(cfg));up(a.repo,os.path.join(WD,pn('config.json')));print('준비 끝',cfg)
 def boss(a):
     global PFX;PFX=os.environ.get('FEDRUN','');cfg=json.load(open(down(a.repo,pn('config.json') if PFX else 'config.json')));PFX=cfg.get('run','');W=cfg['workers'];mom=None;S0=int(os.environ.get('FEDSTART','0'))
     G=pickle.load(open(os.path.join(WD,'global_latest.pkl'),'rb')) if S0 else load(down(a.repo,pn('global_r0.npz.gz')))
@@ -116,12 +117,12 @@ def resident(a):
 def worker(a):
     import jax,jax.numpy as jnp,optax
     global PFX;PFX=os.environ.get('FEDRUN','');cfg=json.load(open(down(a.repo,pn('config.json') if PFX else 'config.json')));PFX=cfg.get('run','');V=['<p>','<s>','<u>','<a>','</a>','<unk>']+json.load(open(down(a.repo,pn('vocab.json'))));ID={c:i for i,c in enumerate(V)}
-    D,L,H,T=cfg['D'],cfg['L'],cfg['H'],cfg['T'];W=cfg['workers'];BS=cfg['bs'];steps=a.steps or cfg['steps']
+    D,L,H,T=cfg['D'],cfg['L'],cfg['H'],cfg['T'];CX=cfg.get('cx',40);W=cfg['workers'];BS=cfg['bs'];steps=a.steps or cfg['steps']
     DT=json.loads(gzip.decompress(open(down(a.repo,pn('data.json.gz')),'rb').read()));random.seed(100+a.id);DT=DT[a.id::W];random.shuffle(DT)
     def enc(c,u,x,T):
-        e=lambda s:[ID.get(ch,5) for ch in s];p=[1]+e(c[-125:] if c.startswith('#') else c[-40:])+[2]+e(u)+[3];y=e(x)+[4];s=(p+y)[:T];m=([0]*(len(p)-1)+[1]*len(y))[:T-1]
+        e=lambda s:[ID.get(ch,5) for ch in s];p=[1]+e(c[-125:] if c.startswith('#') else c[-CX:])+[2]+e(u)+[3];y=e(x)+[4];s=(p+y)[:T];m=([0]*(len(p)-1)+[1]*len(y))[:T-1]
         return s+[0]*(T-len(s)),m+[0]*(T-1-len(m))
-    BK=[48,96,144,192];ln=lambda x:min((len(x[0][-125:]) if x[0].startswith('#') else len(x[0][-40:]))+len(x[1])+len(x[2])+4,192);G={b:[] for b in BK}
+    BK=[T//4,T//2,T*3//4,T];ln=lambda x:min((len(x[0][-125:]) if x[0].startswith('#') else len(x[0][-CX:]))+len(x[1])+len(x[2])+4,T);G={b:[] for b in BK}
     for x in DT:G[next(b for b in BK if ln(x)<=b)].append(x)
     Wt=np.array([len(G[b]) for b in BK],float);Wt/=Wt.sum();pos={b:0 for b in BK}
     def bt():
