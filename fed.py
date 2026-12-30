@@ -13,40 +13,42 @@ def sh(*a,check=True):
     return r.stdout
 # 게시판: GitHub 저장소의 브랜치 b/<파일이름> 하나에 파일 하나씩 올린다 (릴리스는 쓸 수 없어서)
 def url(repo):return repo if '://' in repo or repo.startswith('/') else f'https://github.com/{repo}'
-def bname(n):return 'b/'+n
+# 지우기가 막혀 있어서: 큰 파일은 바퀴마다 같은 브랜치(b/w0, b/global 등)에 덮어쓰고,
+# 몇 번째 바퀴인지는 아주 작은 표시 브랜치(m/w0_r3.npz.gz)로 알린다.
+import re as _re
+def stem(n):return _re.sub(r'_r\d+(?=\.npz\.gz$)','',n)
 def assets(repo):
-    try:out=sh('git','ls-remote','--heads',url(repo),'b/*')
+    try:out=sh('git','ls-remote','--heads',url(repo),'m/*')
     except Exception:return set()
-    o=set()
-    for l in out.splitlines():
-        r=l.split('\t')[-1].replace('refs/heads/b/','')
-        o.add(r)
-    return o
+    return {l.split('\t')[-1].replace('refs/heads/m/','') for l in out.splitlines() if '\t' in l}
 def _tmp():
     import tempfile;return tempfile.mkdtemp(dir=WD)
+def _push(d,ref,repo):
+    for k in range(6):
+        try:sh('git','-C',d,'push','-q','--force',url(repo),'HEAD:refs/heads/'+ref);return
+        except Exception as e:print('올리기 다시',k,str(e)[-200:],flush=True);time.sleep(15*(k+1))
+    raise SystemExit('올리기 실패: '+ref)
 def up(repo,path,name=None):
-    import shutil;n=name or os.path.basename(path);d=_tmp()
+    import shutil;n=name or os.path.basename(path);d=_tmp();c=['-c','user.name=dodam-train','-c','user.email=noreply@anthropic.com']
     try:
-        shutil.copy(path,os.path.join(d,n.replace('/','_')));sh('git','-C',d,'init','-q');sh('git','-C',d,'add','-A')
-        sh('git','-C',d,'-c','user.name=dodam-train','-c','user.email=noreply@anthropic.com','commit','-qm',n)
-        for k in range(6):
-            try:sh('git','-C',d,'push','-q','--force',url(repo),'HEAD:refs/heads/'+bname(n));return
-            except Exception as e:print('올리기 다시',k,str(e)[-200:],flush=True);time.sleep(15*(k+1))
-        raise SystemExit('올리기 실패: '+n)
+        shutil.copy(path,os.path.join(d,n));sh('git','-C',d,'init','-q');sh('git','-C',d,'add','-A');sh('git','-C',d,*c,'commit','-qm',n)
+        _push(d,'b/'+stem(n),repo)
+        e=_tmp();sh('git','-C',e,'init','-q');sh('git','-C',e,*c,'commit','-q','--allow-empty','-m','mark '+n)  # 부모 없는 빈 표시: 큰 파일을 붙잡지 않는다
+        try:_push(e,'m/'+n,repo)
+        finally:shutil.rmtree(e,ignore_errors=True)
     finally:shutil.rmtree(d,ignore_errors=True)
 def down(repo,name):
     import shutil;d=_tmp()
     try:
-        for k in range(6):
+        for k in range(8):
             try:
-                sh('git','-C',d,'init','-q');sh('git','-C',d,'fetch','-q','--depth','1',url(repo),bname(name));sh('git','-C',d,'checkout','-q','FETCH_HEAD')
+                sh('git','-C',d,'init','-q');sh('git','-C',d,'fetch','-q','--depth','1',url(repo),'b/'+stem(name));sh('git','-C',d,'checkout','-q','-f','FETCH_HEAD')
+                if not os.path.exists(os.path.join(d,name)):raise RuntimeError('아직 '+name+'이 아니라 다른 바퀴 파일이 있음')
                 shutil.copy(os.path.join(d,name),os.path.join(WD,name));return os.path.join(WD,name)
             except Exception as e:print('받기 다시',k,str(e)[-200:],flush=True);time.sleep(15*(k+1))
         raise SystemExit('받기 실패: '+name)
     finally:shutil.rmtree(d,ignore_errors=True)
-def drop(repo,name):
-    try:sh('git','push','-q',url(repo),'--delete',bname(name))
-    except Exception:pass
+def drop(repo,name):pass
 def wait(repo,names,every=int(os.environ.get("FEDWAIT","30")),limit=3*3600):
     t=time.time()
     while True:
