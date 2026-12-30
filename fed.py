@@ -54,7 +54,7 @@ def wait(repo,names,every=int(os.environ.get("FEDWAIT","30")),limit=3*3600):
     t=time.time()
     while True:
         a=assets(repo)
-        if 'STOP' in a:return None
+        if pn('STOP') in a:return None
         if all(n in a for n in names):return True
         if time.time()-t>limit:return False
         time.sleep(every)
@@ -84,8 +84,9 @@ def setup(a):
     cfg={'run':PFX,'D':a.D,'L':a.L,'H':a.H,'T':192,'lr':a.lr,'workers':a.workers,'rounds':a.rounds,'steps':a.steps,'bs':64}
     open(os.path.join(WD,'config.json'),'w').write(json.dumps(cfg));up(a.repo,os.path.join(WD,'config.json'));print('준비 끝',cfg)
 def boss(a):
-    global PFX;cfg=json.load(open(down(a.repo,'config.json')));PFX=cfg.get('run','');W=cfg['workers'];mom=None;G=load(down(a.repo,pn('global_r0.npz.gz')))
-    for r in range(cfg['rounds']):
+    global PFX;cfg=json.load(open(down(a.repo,'config.json')));PFX=cfg.get('run','');W=cfg['workers'];mom=None;S0=int(os.environ.get('FEDSTART','0'))
+    G=pickle.load(open(os.path.join(WD,'global_latest.pkl'),'rb')) if S0 else load(down(a.repo,pn('global_r0.npz.gz')))
+    for r in range(S0,cfg['rounds']):
         names=[pn(f'w{i}_r{r}.npz.gz') for i in range(W)]
         ok=wait(a.repo,names)
         if ok is None:print('멈춤 신호');return
