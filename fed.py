@@ -1,6 +1,6 @@
 # 도담 나눠서 학습하기 (로컬 SGD / DiLoCo 방식)
 # 여러 대화(컴퓨터)가 같은 신경망을 각자 다른 자료로 조금씩 학습하고,
-# GitHub 릴리스를 게시판처럼 써서 신경망을 주고받아 평균을 낸다.
+# GitHub 저장소의 브랜치(b/파일이름)를 게시판처럼 써서 신경망을 주고받아 평균을 낸다.
 #   대장:  python3 fed.py boss   --repo OWNER/NAME --workers 2 --rounds 12
 #   일꾼:  python3 fed.py worker --repo OWNER/NAME --id 0 --steps 500
 #   시작:  python3 fed.py setup  --repo OWNER/NAME --init lm.pkl --data gd.json --vocab gv.json
@@ -11,21 +11,42 @@ def sh(*a,check=True):
     r=subprocess.run(a,capture_output=True,text=True)
     if check and r.returncode:raise RuntimeError(' '.join(a)+'\n'+r.stderr[-800:])
     return r.stdout
+# 게시판: GitHub 저장소의 브랜치 b/<파일이름> 하나에 파일 하나씩 올린다 (릴리스는 쓸 수 없어서)
+def url(repo):return repo if '://' in repo or repo.startswith('/') else f'https://github.com/{repo}'
+def bname(n):return 'b/'+n
 def assets(repo):
-    try:return {x['name'] for x in json.loads(sh('gh','release','view',TAG,'-R',repo,'--json','assets'))['assets']}
+    try:out=sh('git','ls-remote','--heads',url(repo),'b/*')
     except Exception:return set()
+    o=set()
+    for l in out.splitlines():
+        r=l.split('\t')[-1].replace('refs/heads/b/','')
+        o.add(r)
+    return o
+def _tmp():
+    import tempfile;return tempfile.mkdtemp(dir=WD)
 def up(repo,path,name=None):
-    p=path
-    if name and os.path.basename(path)!=name:p=os.path.join(WD,name);os.replace(path,p) if os.path.dirname(path)==WD else open(p,'wb').write(open(path,'rb').read())
-    for k in range(5):
-        try:sh('gh','release','upload',TAG,p,'-R',repo,'--clobber');return
-        except Exception as e:print('업로드 다시',k,e,flush=True);time.sleep(20)
-    raise SystemExit('업로드 실패')
+    import shutil;n=name or os.path.basename(path);d=_tmp()
+    try:
+        shutil.copy(path,os.path.join(d,n.replace('/','_')));sh('git','-C',d,'init','-q');sh('git','-C',d,'add','-A')
+        sh('git','-C',d,'-c','user.name=dodam-train','-c','user.email=noreply@anthropic.com','commit','-qm',n)
+        for k in range(6):
+            try:sh('git','-C',d,'push','-q','--force',url(repo),'HEAD:refs/heads/'+bname(n));return
+            except Exception as e:print('올리기 다시',k,str(e)[-200:],flush=True);time.sleep(15*(k+1))
+        raise SystemExit('올리기 실패: '+n)
+    finally:shutil.rmtree(d,ignore_errors=True)
 def down(repo,name):
-    for k in range(5):
-        try:sh('gh','release','download',TAG,'-R',repo,'-p',name,'-D',WD,'--clobber');return os.path.join(WD,name)
-        except Exception as e:print('내려받기 다시',k,e,flush=True);time.sleep(20)
-    raise SystemExit('내려받기 실패')
+    import shutil;d=_tmp()
+    try:
+        for k in range(6):
+            try:
+                sh('git','-C',d,'init','-q');sh('git','-C',d,'fetch','-q','--depth','1',url(repo),bname(name));sh('git','-C',d,'checkout','-q','FETCH_HEAD')
+                shutil.copy(os.path.join(d,name),os.path.join(WD,name));return os.path.join(WD,name)
+            except Exception as e:print('받기 다시',k,str(e)[-200:],flush=True);time.sleep(15*(k+1))
+        raise SystemExit('받기 실패: '+name)
+    finally:shutil.rmtree(d,ignore_errors=True)
+def drop(repo,name):
+    try:sh('git','push','-q',url(repo),'--delete',bname(name))
+    except Exception:pass
 def wait(repo,names,every=int(os.environ.get("FEDWAIT","30")),limit=3*3600):
     t=time.time()
     while True:
@@ -53,8 +74,6 @@ def save(P,path):
 def load(path):
     z=np.load(io.BytesIO(gzip.decompress(open(path,'rb').read())));return unflat({k:z[k].astype(np.float32) for k in z.files})
 def setup(a):
-    try:sh('gh','release','view',TAG,'-R',a.repo)
-    except Exception:sh('gh','release','create',TAG,'-R',a.repo,'-t','도담 학습 게시판','-n','신경망을 주고받는 곳. 지우지 마세요.','--prerelease')
     P=pickle.load(open(a.init,'rb'));save(P,os.path.join(WD,'global_r0.npz.gz'));up(a.repo,os.path.join(WD,'global_r0.npz.gz'))
     raw=open(a.data,'rb').read();open(os.path.join(WD,'data.json.gz'),'wb').write(gzip.compress(raw,6));up(a.repo,os.path.join(WD,'data.json.gz'))
     open(os.path.join(WD,'vocab.json'),'wb').write(open(a.vocab,'rb').read());up(a.repo,os.path.join(WD,'vocab.json'))
@@ -73,8 +92,10 @@ def boss(a):
         delta={k:np.mean([w[k] for w in Ws],0)-g[k] for k in g}
         mom={k:(0.6*mom[k] if mom else 0)+delta[k] for k in g};new={k:g[k]+delta[k]+0.6*mom[k] if r>0 else g[k]+delta[k] for k in g}
         G=unflat(new);p=os.path.join(WD,f'global_r{r+1}.npz.gz');save(G,p);up(a.repo,p)
+        [drop(a.repo,n) for n in names]
+        if r>0:drop(a.repo,f'global_r{r}.npz.gz')
         pickle.dump(G,open(os.path.join(WD,'global_latest.pkl'),'wb'));print(f'{r+1}번째 합치기 끝 (일꾼 {len(have)}/{W})',time.strftime('%H:%M'),flush=True)
-    up(a.repo,os.path.join(WD,'config.json'),'DONE');print('모두 끝')
+    open(os.path.join(WD,'DONE'),'w').write('끝');up(a.repo,os.path.join(WD,'DONE'));print('모두 끝')
 def worker(a):
     import jax,jax.numpy as jnp,optax
     cfg=json.load(open(down(a.repo,'config.json')));V=['<p>','<s>','<u>','<a>','</a>','<unk>']+json.load(open(down(a.repo,'vocab.json')));ID={c:i for i,c in enumerate(V)}
