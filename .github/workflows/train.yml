@@ -15,9 +15,6 @@ on:
         default: '0'
 permissions:
   contents: write
-concurrency:
-  group: dodam-train
-  cancel-in-progress: false
 jobs:
   boss:
     name: 대장 (합치기)
