@@ -4,9 +4,9 @@ name: 도담 학습
 on:
   workflow_dispatch:
     inputs:
-      workers:
-        description: '일꾼 수 (config.json의 workers와 같게)'
-        default: '5'
+      ids:
+        description: '일꾼 번호들 (config.json의 workers 수와 같게, 예: [0,1,2,3,4])'
+        default: '[0,1,2,3,4]'
       start:
         description: '대장이 이어서 시작할 바퀴 (처음이면 0)'
         default: '0'
@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: ${{ fromJSON(format('[{0}]', join(fromJSON(format('[{0}]', inputs.workers == '1' && '0' || inputs.workers == '2' && '0,1' || inputs.workers == '3' && '0,1,2' || inputs.workers == '4' && '0,1,2,3' || inputs.workers == '6' && '0,1,2,3,4,5' || '0,1,2,3,4')), ','))) }}
+        id: ${{ fromJSON(inputs.ids) }}
     steps:
       - uses: actions/checkout@v4
       - name: 깃허브에 올릴 권한 설정
