@@ -101,6 +101,18 @@ def boss(a):
         if r>0:drop(a.repo,f'global_r{r}.npz.gz')
         pickle.dump(G,open(os.path.join(WD,'global_latest.pkl'),'wb'));print(f'{r+1}번째 합치기 끝 (일꾼 {len(have)}/{W})',time.strftime('%H:%M'),flush=True)
     open(os.path.join(WD,pn('DONE')),'w').write('끝');up(a.repo,os.path.join(WD,pn('DONE')));print('모두 끝')
+def resident(a):
+    # 상주 일꾼: 학습이 끝나도 꺼지지 않고, 새 학습(config.json의 run이 바뀜)이 올라오면 자동으로 다시 일한다
+    global PFX;last=None;t0=time.time()
+    while time.time()-t0<a.hours*3600:
+        try:
+            cfg=json.load(open(down(a.repo,'config.json')));run=cfg.get('run','');PFX=run
+            if run and run!=last and pn('DONE') not in assets(a.repo) and a.id<cfg['workers']:
+                print('새 학습 참여:',run,time.strftime('%H:%M'),flush=True)
+                subprocess.run([sys.executable,os.path.abspath(__file__),'worker','--repo',a.repo,'--id',str(a.id)]);last=run
+                print('학습 끝, 다음 학습을 기다림',time.strftime('%H:%M'),flush=True)
+        except BaseException as e:print('기다리는 중 문제',str(e)[-200:],flush=True)
+        time.sleep(60)
 def worker(a):
     import jax,jax.numpy as jnp,optax
     global PFX;cfg=json.load(open(down(a.repo,'config.json')));PFX=cfg.get('run','');V=['<p>','<s>','<u>','<a>','</a>','<unk>']+json.load(open(down(a.repo,pn('vocab.json'))));ID={c:i for i,c in enumerate(V)}
@@ -142,5 +154,5 @@ def worker(a):
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('mode');ap.add_argument('--repo',required=True);ap.add_argument('--id',type=int,default=0);ap.add_argument('--workers',type=int,default=2)
     ap.add_argument('--rounds',type=int,default=12);ap.add_argument('--steps',type=int,default=0);ap.add_argument('--init');ap.add_argument('--data');ap.add_argument('--vocab')
-    ap.add_argument('--D',type=int,default=384);ap.add_argument('--L',type=int,default=7);ap.add_argument('--H',type=int,default=6);ap.add_argument('--lr',type=float,default=4e-4)
-    a=ap.parse_args();{'setup':setup,'boss':boss,'worker':worker}[a.mode](a)
+    ap.add_argument('--D',type=int,default=384);ap.add_argument('--L',type=int,default=7);ap.add_argument('--H',type=int,default=6);ap.add_argument('--lr',type=float,default=4e-4);ap.add_argument('--hours',type=float,default=6)
+    a=ap.parse_args();{'setup':setup,'boss':boss,'worker':worker,'resident':resident}[a.mode](a)
