@@ -23,7 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 깃허브에 올릴 권한 설정
-        run: git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
+        run: |
+          git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
       - run: pip install numpy
       - name: 합치기
         run: FEDWAIT=20 FEDSTART=${{ inputs.start }} python3 fed.py boss --repo ${{ github.repository }}
@@ -38,7 +39,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 깃허브에 올릴 권한 설정
-        run: git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
+        run: |
+          git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
       - run: pip install numpy jax optax
       - name: 학습
         run: FEDWAIT=20 python3 fed.py worker --repo ${{ github.repository }} --id ${{ matrix.id }}
