@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: 깃허브에 올릴 권한 설정
         run: |
           git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
@@ -43,6 +45,8 @@ jobs:
         id: ${{ fromJSON(inputs.ids) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: 깃허브에 올릴 권한 설정
         run: |
           git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
