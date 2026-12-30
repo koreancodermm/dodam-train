@@ -6,7 +6,7 @@
 #   시작:  python3 fed.py setup  --repo OWNER/NAME --init lm.pkl --data gd.json --vocab gv.json
 import argparse,os,sys,json,time,random,subprocess,pickle,gzip,io,hashlib
 import numpy as np
-TAG='dodam-train';WD=os.path.expanduser('~/fedwork');os.makedirs(WD,exist_ok=True)
+TAG='dodam-train';PFX='';WD=os.path.expanduser('~/fedwork');os.makedirs(WD,exist_ok=True)
 def sh(*a,check=True):
     r=subprocess.run(a,capture_output=True,text=True)
     if check and r.returncode:raise RuntimeError(' '.join(a)+'\n'+r.stderr[-800:])
@@ -17,6 +17,7 @@ def url(repo):return repo if '://' in repo or repo.startswith('/') else f'https:
 # 몇 번째 바퀴인지는 아주 작은 표시 브랜치(m/w0_r3.npz.gz)로 알린다.
 import re as _re
 def stem(n):return _re.sub(r'_r\d+(?=\.npz\.gz$)','',n)
+def pn(n):return (PFX+'-'+n) if PFX else n
 def assets(repo):
     try:out=sh('git','ls-remote','--heads',url(repo),'m/*')
     except Exception:return set()
@@ -76,15 +77,16 @@ def save(P,path):
 def load(path):
     z=np.load(io.BytesIO(gzip.decompress(open(path,'rb').read())));return unflat({k:z[k].astype(np.float32) for k in z.files})
 def setup(a):
-    P=pickle.load(open(a.init,'rb'));save(P,os.path.join(WD,'global_r0.npz.gz'));up(a.repo,os.path.join(WD,'global_r0.npz.gz'))
-    raw=open(a.data,'rb').read();open(os.path.join(WD,'data.json.gz'),'wb').write(gzip.compress(raw,6));up(a.repo,os.path.join(WD,'data.json.gz'))
-    open(os.path.join(WD,'vocab.json'),'wb').write(open(a.vocab,'rb').read());up(a.repo,os.path.join(WD,'vocab.json'))
-    cfg={'D':a.D,'L':a.L,'H':a.H,'T':192,'lr':a.lr,'workers':a.workers,'rounds':a.rounds,'steps':a.steps,'bs':64}
+    global PFX;PFX=time.strftime('run%m%d%H%M')
+    M=pickle.load(open(a.init,'rb'));save(M,os.path.join(WD,pn('global_r0.npz.gz')));up(a.repo,os.path.join(WD,pn('global_r0.npz.gz')))
+    raw=open(a.data,'rb').read();open(os.path.join(WD,pn('data.json.gz')),'wb').write(gzip.compress(raw,6));up(a.repo,os.path.join(WD,pn('data.json.gz')))
+    open(os.path.join(WD,pn('vocab.json')),'wb').write(open(a.vocab,'rb').read());up(a.repo,os.path.join(WD,pn('vocab.json')))
+    cfg={'run':PFX,'D':a.D,'L':a.L,'H':a.H,'T':192,'lr':a.lr,'workers':a.workers,'rounds':a.rounds,'steps':a.steps,'bs':64}
     open(os.path.join(WD,'config.json'),'w').write(json.dumps(cfg));up(a.repo,os.path.join(WD,'config.json'));print('준비 끝',cfg)
 def boss(a):
-    cfg=json.load(open(down(a.repo,'config.json')));W=cfg['workers'];mom=None;G=load(down(a.repo,'global_r0.npz.gz'))
+    global PFX;cfg=json.load(open(down(a.repo,'config.json')));PFX=cfg.get('run','');W=cfg['workers'];mom=None;G=load(down(a.repo,pn('global_r0.npz.gz')))
     for r in range(cfg['rounds']):
-        names=[f'w{i}_r{r}.npz.gz' for i in range(W)]
+        names=[pn(f'w{i}_r{r}.npz.gz') for i in range(W)]
         ok=wait(a.repo,names)
         if ok is None:print('멈춤 신호');return
         have=[n for n in names if n in assets(a.repo)]
@@ -93,16 +95,16 @@ def boss(a):
         # 바깥 단계: 일꾼들이 움직인 방향의 평균으로, 모멘텀을 조금 넣어 옮긴다 (DiLoCo)
         delta={k:np.mean([w[k] for w in Ws],0)-g[k] for k in g}
         mom={k:(0.6*mom[k] if mom else 0)+delta[k] for k in g};new={k:g[k]+delta[k]+0.6*mom[k] if r>0 else g[k]+delta[k] for k in g}
-        G=unflat(new);p=os.path.join(WD,f'global_r{r+1}.npz.gz');save(G,p);up(a.repo,p)
+        G=unflat(new);p=os.path.join(WD,pn(f'global_r{r+1}.npz.gz'));save(G,p);up(a.repo,p)
         [drop(a.repo,n) for n in names]
         if r>0:drop(a.repo,f'global_r{r}.npz.gz')
         pickle.dump(G,open(os.path.join(WD,'global_latest.pkl'),'wb'));print(f'{r+1}번째 합치기 끝 (일꾼 {len(have)}/{W})',time.strftime('%H:%M'),flush=True)
-    open(os.path.join(WD,'DONE'),'w').write('끝');up(a.repo,os.path.join(WD,'DONE'));print('모두 끝')
+    open(os.path.join(WD,pn('DONE')),'w').write('끝');up(a.repo,os.path.join(WD,pn('DONE')));print('모두 끝')
 def worker(a):
     import jax,jax.numpy as jnp,optax
-    cfg=json.load(open(down(a.repo,'config.json')));V=['<p>','<s>','<u>','<a>','</a>','<unk>']+json.load(open(down(a.repo,'vocab.json')));ID={c:i for i,c in enumerate(V)}
+    global PFX;cfg=json.load(open(down(a.repo,'config.json')));PFX=cfg.get('run','');V=['<p>','<s>','<u>','<a>','</a>','<unk>']+json.load(open(down(a.repo,pn('vocab.json'))));ID={c:i for i,c in enumerate(V)}
     D,L,H,T=cfg['D'],cfg['L'],cfg['H'],cfg['T'];W=cfg['workers'];BS=cfg['bs'];steps=a.steps or cfg['steps']
-    DT=json.loads(gzip.decompress(open(down(a.repo,'data.json.gz'),'rb').read()));random.seed(100+a.id);DT=DT[a.id::W];random.shuffle(DT)
+    DT=json.loads(gzip.decompress(open(down(a.repo,pn('data.json.gz')),'rb').read()));random.seed(100+a.id);DT=DT[a.id::W];random.shuffle(DT)
     def enc(c,u,x,T):
         e=lambda s:[ID.get(ch,5) for ch in s];p=[1]+e(c[-125:] if c.startswith('#') else c[-40:])+[2]+e(u)+[3];y=e(x)+[4];s=(p+y)[:T];m=([0]*(len(p)-1)+[1]*len(y))[:T-1]
         return s+[0]*(T-len(s)),m+[0]*(T-1-len(m))
@@ -127,14 +129,14 @@ def worker(a):
     def step(P,S,x,m):
         l,g=jax.value_and_grad(loss)(P,x,m);u,S=opt.update(g,S,P);return optax.apply_updates(P,u),S,l
     for r in range(cfg['rounds']):
-        n=f'global_r{r}.npz.gz';ok=wait(a.repo,[n])
+        n=pn(f'global_r{r}.npz.gz');ok=wait(a.repo,[n])
         if not ok:print('멈춤' if ok is None else '대장이 안 와서 끝');return
         P=jax.tree.map(jnp.array,load(down(a.repo,n)))
         if S is None:S=opt.init(P)
         t0=time.time();la=0
         for i in range(steps):
             x,m=bt();P,S,l=step(P,S,x,m);la=.98*la+.02*float(l) if i else float(l)
-        p=os.path.join(WD,f'w{a.id}_r{r}.npz.gz');save(jax.tree.map(np.array,P),p);up(a.repo,p)
+        p=os.path.join(WD,pn(f'w{a.id}_r{r}.npz.gz'));save(jax.tree.map(np.array,P),p);up(a.repo,p)
         print(f'일꾼 {a.id}: {r}번째 학습 끝, 오차 {la:.3f}, {time.time()-t0:.0f}초',time.strftime('%H:%M'),flush=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('mode');ap.add_argument('--repo',required=True);ap.add_argument('--id',type=int,default=0);ap.add_argument('--workers',type=int,default=2)
