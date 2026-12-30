@@ -7,6 +7,9 @@ on:
       ids:
         description: '일꾼 번호들 (config.json의 workers 수와 같게, 예: [0,1,2,3,4])'
         default: '[0,1,2,3,4]'
+      run:
+        description: '이어 할 학습 이름 (비우면 가장 최근 학습, 예: run12301436)'
+        default: ''
       start:
         description: '대장이 이어서 시작할 바퀴 (처음이면 0)'
         default: '0'
@@ -27,9 +30,10 @@ jobs:
           git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
       - run: pip install numpy
       - name: 합치기
-        run: FEDWAIT=20 FEDSTART=${{ inputs.start }} python3 fed.py boss --repo ${{ github.repository }}
+        run: FEDWAIT=20 FEDRUN=${{ inputs.run }} FEDSTART=${{ inputs.start }} python3 fed.py boss --repo ${{ github.repository }}
   worker:
     name: 일꾼 ${{ matrix.id }}
+    if: inputs.ids != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -43,4 +47,4 @@ jobs:
           git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
       - run: pip install numpy jax optax
       - name: 학습
-        run: FEDWAIT=20 python3 fed.py worker --repo ${{ github.repository }} --id ${{ matrix.id }}
+        run: FEDWAIT=20 FEDRUN=${{ inputs.run }} python3 fed.py worker --repo ${{ github.repository }} --id ${{ matrix.id }}

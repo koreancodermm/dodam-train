@@ -82,9 +82,9 @@ def setup(a):
     raw=open(a.data,'rb').read();open(os.path.join(WD,pn('data.json.gz')),'wb').write(gzip.compress(raw,6));up(a.repo,os.path.join(WD,pn('data.json.gz')))
     open(os.path.join(WD,pn('vocab.json')),'wb').write(open(a.vocab,'rb').read());up(a.repo,os.path.join(WD,pn('vocab.json')))
     cfg={'run':PFX,'D':a.D,'L':a.L,'H':a.H,'T':192,'lr':a.lr,'workers':a.workers,'rounds':a.rounds,'steps':a.steps,'bs':64}
-    open(os.path.join(WD,'config.json'),'w').write(json.dumps(cfg));up(a.repo,os.path.join(WD,'config.json'));print('준비 끝',cfg)
+    open(os.path.join(WD,'config.json'),'w').write(json.dumps(cfg));up(a.repo,os.path.join(WD,'config.json'));open(os.path.join(WD,pn('config.json')),'w').write(json.dumps(cfg));up(a.repo,os.path.join(WD,pn('config.json')));print('준비 끝',cfg)
 def boss(a):
-    global PFX;cfg=json.load(open(down(a.repo,'config.json')));PFX=cfg.get('run','');W=cfg['workers'];mom=None;S0=int(os.environ.get('FEDSTART','0'))
+    global PFX;PFX=os.environ.get('FEDRUN','');cfg=json.load(open(down(a.repo,pn('config.json') if PFX else 'config.json')));PFX=cfg.get('run','');W=cfg['workers'];mom=None;S0=int(os.environ.get('FEDSTART','0'))
     G=pickle.load(open(os.path.join(WD,'global_latest.pkl'),'rb')) if S0 else load(down(a.repo,pn('global_r0.npz.gz')))
     for r in range(S0,cfg['rounds']):
         names=[pn(f'w{i}_r{r}.npz.gz') for i in range(W)]
@@ -115,7 +115,7 @@ def resident(a):
         time.sleep(60)
 def worker(a):
     import jax,jax.numpy as jnp,optax
-    global PFX;cfg=json.load(open(down(a.repo,'config.json')));PFX=cfg.get('run','');V=['<p>','<s>','<u>','<a>','</a>','<unk>']+json.load(open(down(a.repo,pn('vocab.json'))));ID={c:i for i,c in enumerate(V)}
+    global PFX;PFX=os.environ.get('FEDRUN','');cfg=json.load(open(down(a.repo,pn('config.json') if PFX else 'config.json')));PFX=cfg.get('run','');V=['<p>','<s>','<u>','<a>','</a>','<unk>']+json.load(open(down(a.repo,pn('vocab.json'))));ID={c:i for i,c in enumerate(V)}
     D,L,H,T=cfg['D'],cfg['L'],cfg['H'],cfg['T'];W=cfg['workers'];BS=cfg['bs'];steps=a.steps or cfg['steps']
     DT=json.loads(gzip.decompress(open(down(a.repo,pn('data.json.gz')),'rb').read()));random.seed(100+a.id);DT=DT[a.id::W];random.shuffle(DT)
     def enc(c,u,x,T):
