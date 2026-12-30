@@ -138,6 +138,6 @@ def worker(a):
         print(f'일꾼 {a.id}: {r}번째 학습 끝, 오차 {la:.3f}, {time.time()-t0:.0f}초',time.strftime('%H:%M'),flush=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('mode');ap.add_argument('--repo',required=True);ap.add_argument('--id',type=int,default=0);ap.add_argument('--workers',type=int,default=2)
-    ap.add_argument('--rounds',type=int,default=12);ap.add_argument('--steps',type=int,default=500);ap.add_argument('--init');ap.add_argument('--data');ap.add_argument('--vocab')
+    ap.add_argument('--rounds',type=int,default=12);ap.add_argument('--steps',type=int,default=0);ap.add_argument('--init');ap.add_argument('--data');ap.add_argument('--vocab')
     ap.add_argument('--D',type=int,default=384);ap.add_argument('--L',type=int,default=7);ap.add_argument('--H',type=int,default=6);ap.add_argument('--lr',type=float,default=4e-4)
     a=ap.parse_args();{'setup':setup,'boss':boss,'worker':worker}[a.mode](a)
