@@ -1,0 +1,35 @@
+name: 도담 풀어 쓰기 자료 짓기
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: '쓸 신경망 파일 이름'
+        default: 'run12311008-global_r12.npz.gz'
+      shards:
+        description: '조각 번호들'
+        default: '[0,1,2,3,4]'
+permissions:
+  contents: write
+env:
+  PYTHONUNBUFFERED: '1'
+  GIT_TERMINAL_PROMPT: '0'
+jobs:
+  gen:
+    name: 조각 ${{ matrix.sh }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        sh: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 깃허브에 올릴 권한 설정
+        run: |
+          git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(echo -n x-access-token:${{ github.token }} | base64 -w0)"
+          git ls-remote https://github.com/${{ github.repository }} refs/heads/main && echo 연결 확인 끝
+      - run: pip install numpy jax optax
+      - name: 짓기
+        run: python3 gen/run.py ${{ github.repository }} ${{ inputs.model }} ${{ matrix.sh }} 5
