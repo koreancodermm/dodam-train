@@ -1,0 +1,62 @@
+apple:사과,banana:바나나,grape:포도,orange:오렌지,strawberry:딸기,watermelon:수박,peach:복숭아,pear:배(과일),lemon:레몬,tomato:토마토,potato:감자,carrot:당근,onion:양파,cabbage:양배추,cucumber:오이,corn:옥수수,bean:콩,rice:쌀/밥,bread:빵,milk:우유,water:물,juice:주스,tea:차(마시는),coffee:커피,egg:달걀,meat:고기,beef:소고기,pork:돼지고기,chicken:닭고기/닭,fish:물고기/생선,soup:수프/국,salt:소금,sugar:설탕,butter:버터,cheese:치즈,cake:케이크,cookie:쿠키,candy:사탕,chocolate:초콜릿,breakfast:아침 식사,lunch:점심 식사,dinner:저녁 식사,food:음식,fruit:과일,vegetable:채소,dog:개,cat:고양이,bird:새,cow:소,pig:돼지,horse:말(동물),sheep:양,goat:염소,rabbit:토끼,mouse:쥐,lion:사자,tiger:호랑이,bear:곰,elephant:코끼리,monkey:원숭이,giraffe:기린,zebra:얼룩말,fox:여우,wolf:늑대,deer:사슴,snake:뱀,frog:개구리,turtle:거북,duck:오리,eagle:독수리,penguin:펭귄,whale:고래,dolphin:돌고래,shark:상어,ant:개미,bee:벌,butterfly:나비,spider:거미,animal:동물,insect:곤충,dinosaur:공룡,father:아버지,mother:어머니,parent:부모,brother:형제(형·오빠·남동생),sister:자매(누나·언니·여동생),grandfather:할아버지,grandmother:할머니,uncle:삼촌/아저씨,aunt:이모/고모,cousin:사촌,son:아들,daughter:딸,baby:아기,child:어린이,family:가족,friend:친구,man:남자,woman:여자,boy:소년,girl:소녀,people:사람들,person:사람,king:왕,queen:여왕,prince:왕자,princess:공주,teacher:선생님,student:학생,doctor:의사,nurse:간호사,cook:요리사/요리하다,farmer:농부,singer:가수,actor:배우,writer:작가,artist:예술가/화가,scientist:과학자,pilot:조종사,driver:운전사,soldier:군인,police officer:경찰관,firefighter:소방관,engineer:기술자,lawyer:변호사,job:직업,head:머리,face:얼굴,eye:눈(보는),nose:코,mouth:입,ear:귀,hair:머리카락,neck:목,shoulder:어깨,arm:팔,hand:손,finger:손가락,leg:다리(몸),knee:무릎,foot:발,toe:발가락,tooth:이/치아,tongue:혀,heart:심장/마음,body:몸,skin:피부,bone:뼈,blood:피,brain:뇌,house:집,home:집/가정,room:방,bedroom:침실,kitchen:부엌,bathroom:화장실/욕실,living room:거실,door:문,window:창문,wall:벽,floor:바닥/층,roof:지붕,garden:정원,table:탁자,chair:의자,desk:책상,bed:침대,sofa:소파,lamp:등/램프,clock:시계(벽),watch:손목시계/지켜보다,mirror:거울,key:열쇠,cup:컵,dish:접시/요리,spoon:숟가락,fork:포크,knife:칼,bottle:병,box:상자,bag:가방,umbrella:우산,phone:전화기,computer:컴퓨터,television:텔레비전,camera:카메라,gift:선물,toy:장난감,ball:공,doll:인형,school:학교,class:수업/반,classroom:교실,book:책,notebook:공책,pencil:연필,pen:펜,eraser:지우개,ruler:자,paper:종이,scissors:가위,homework:숙제,test:시험,question:질문,answer:대답/답,word:단어,sentence:문장,story:이야기,letter:편지/글자,number:숫자,math:수학,science:과학,history:역사,English:영어,Korean:한국어/한국인,music:음악,art:미술/예술,library:도서관,lesson:수업/교훈,car:자동차,bus:버스,train:기차,subway:지하철,bike:자전거,airplane:비행기,ship:배(큰),boat:배(작은),truck:트럭,taxi:택시,road:도로,street:거리,bridge:다리(건너는),station:역,airport:공항,ticket:표,city:도시,town:마을/소도시,village:마을,country:나라/시골,world:세계,store:가게,market:시장,hospital:병원,bank:은행,park:공원,zoo:동물원,museum:박물관,restaurant:식당,church:교회,post office:우체국,theater:극장,farm:농장,building:건물,place:장소,map:지도,sun:해,moon:달,star:별,sky:하늘,cloud:구름,rain:비,snow:눈(내리는),wind:바람,storm:폭풍,rainbow:무지개,weather:날씨,earth:지구/땅,sea:바다,ocean:대양,river:강,lake:호수,mountain:산,hill:언덕,forest:숲,desert:사막,island:섬,beach:해변,tree:나무,flower:꽃,leaf:잎,grass:풀/잔디,seed:씨앗,rock:바위,stone:돌,sand:모래,fire:불,ice:얼음,air:공기,space:우주/공간,spring:봄,summer:여름,fall:가을/떨어지다,autumn:가을,winter:겨울,season:계절,morning:아침,afternoon:오후,evening:저녁,night:밤(시간),today:오늘,tomorrow:내일,yesterday:어제,day:날/낮,week:주,month:달(기간),year:해/년,hour:시간,minute:분,second:초/두 번째,time:시간,now:지금,birthday:생일,holiday:휴일,Christmas:크리스마스,Monday:월요일,Tuesday:화요일,Wednesday:수요일,Thursday:목요일,Friday:금요일,Saturday:토요일,Sunday:일요일,January:1월,February:2월,March:3월,April:4월,May:5월,June:6월,July:7월,August:8월,September:9월,October:10월,November:11월,December:12월,one:하나,two:둘,three:셋,four:넷,five:다섯,six:여섯,seven:일곱,eight:여덟,nine:아홉,ten:열,eleven:열하나,twelve:열둘,twenty:스물,hundred:백,thousand:천,first:첫 번째,third:세 번째,half:절반,red:빨간색,blue:파란색,yellow:노란색,green:초록색,black:검은색,white:흰색,pink:분홍색,purple:보라색,brown:갈색,gray:회색,gold:금색/금,color:색,circle:원,square:정사각형,triangle:삼각형,line:선,clothes:옷,shirt:셔츠,pants:바지,skirt:치마,dress:원피스,coat:외투,jacket:재킷,sweater:스웨터,shoes:신발,socks:양말,hat:모자,cap:모자(야구),gloves:장갑,scarf:목도리,glasses:안경,button:단추,pocket:주머니,big:큰,small:작은,large:큰,little:작은/어린,long:긴,short:짧은/키가 작은,tall:키가 큰,high:높은,low:낮은,wide:넓은,narrow:좁은,thick:두꺼운,thin:얇은,heavy:무거운,light:가벼운/빛,fast:빠른,slow:느린,hot:뜨거운/더운,cold:차가운/추운,warm:따뜻한,cool:시원한/멋진,new:새로운,old:오래된/나이 든,young:어린/젊은,good:좋은,bad:나쁜,happy:행복한,sad:슬픈,angry:화난,tired:피곤한,hungry:배고픈,thirsty:목마른,sick:아픈,healthy:건강한,strong:강한,weak:약한,kind:친절한/종류,smart:똑똑한,brave:용감한,shy:수줍은,funny:웃긴,pretty:예쁜,beautiful:아름다운,ugly:못생긴,cute:귀여운,clean:깨끗한,dirty:더러운,easy:쉬운,difficult:어려운,hard:어려운/단단한/열심히,right:옳은/오른쪽,wrong:틀린,left:왼쪽,same:같은,different:다른,important:중요한,interesting:재미있는,boring:지루한,famous:유명한,dangerous:위험한,safe:안전한,expensive:비싼,cheap:값싼,rich:부유한,poor:가난한,busy:바쁜,free:자유로운/무료의,quiet:조용한,loud:시끄러운,delicious:맛있는,sweet:달콤한,sour:신,bitter:쓴,salty:짠,spicy:매운,full:가득 찬/배부른,empty:빈,open:열다/열린,closed:닫힌,dark:어두운,bright:밝은,soft:부드러운,dry:마른,wet:젖은,round:둥근,sharp:날카로운,special:특별한,great:훌륭한,honest:정직한,careful:조심하는,ready:준비된,sorry:미안한,afraid:두려워하는,excited:신난,surprised:놀란,worried:걱정하는,proud:자랑스러운,lonely:외로운,go:가다,come:오다,run:달리다,walk:걷다,jump:뛰다(점프),swim:수영하다,fly:날다,ride:타다,drive:운전하다,stop:멈추다,start:시작하다,begin:시작하다,finish:끝내다,end:끝나다/끝,sit:앉다,stand:서다,sleep:자다,wake:깨다,eat:먹다,drink:마시다,see:보다,look:보다/바라보다,hear:듣다(들리다),listen:듣다(귀 기울여),speak:말하다,say:말하다,talk:이야기하다,tell:말해 주다,ask:묻다/부탁하다,read:읽다,write:쓰다,draw:그리다,paint:색칠하다,sing:노래하다,dance:춤추다,play:놀다/연주하다,study:공부하다,learn:배우다,teach:가르치다,think:생각하다,know:알다,understand:이해하다,remember:기억하다,forget:잊다,like:좋아하다,love:사랑하다,hate:싫어하다,want:원하다,need:필요하다,hope:희망하다,wish:바라다,feel:느끼다,help:돕다,give:주다,take:가져가다/잡다,get:얻다/받다,have:가지다,make:만들다,do:하다,use:사용하다,buy:사다,sell:팔다,pay:지불하다,send:보내다,bring:가져오다,carry:나르다,hold:잡다/들다,put:놓다,push:밀다,pull:당기다,throw:던지다,catch:잡다,kick:차다(발로),hit:치다,win:이기다,lose:지다/잃어버리다,find:찾다,close:닫다/가까운,cut:자르다,break:깨뜨리다/부서지다,build:짓다,fix:고치다,change:바꾸다,choose:고르다,meet:만나다,visit:방문하다,wait:기다리다,stay:머무르다,leave:떠나다,arrive:도착하다,return:돌아오다,live:살다,die:죽다,born:태어난,grow:자라다,wash:씻다,wear:입다,smile:미소 짓다,laugh:웃다,cry:울다,shout:소리치다,call:부르다/전화하다,show:보여주다,follow:따라가다,try:노력하다/해 보다,practice:연습하다,work:일하다,rest:쉬다,travel:여행하다,enjoy:즐기다,worry:걱정하다,thank:감사하다,invite:초대하다,join:함께하다,turn:돌다,climb:오르다,hide:숨다,save:구하다/저축하다,share:나누다,believe:믿다,agree:동의하다,become:되다,keep:유지하다,I:나,you:너,he:그,she:그녀,it:그것,we:우리,they:그들,this:이것,that:저것/그것,here:여기,there:거기/저기,what:무엇,who:누구,when:언제,where:어디,why:왜,how:어떻게,which:어느 것,and:그리고,but:그러나,or:또는,because:왜냐하면,so:그래서,if:만약,very:매우,too:너무/또한,also:또한,always:항상,usually:보통,often:자주,sometimes:가끔,never:절대 ~않다,again:다시,together:함께,alone:혼자,maybe:아마,only:오직,in:~안에,on:~위에,under:~아래에,behind:~뒤에,between:~사이에,near:~가까이에,before:~전에,after:~후에,with:~와 함께,without:~없이,from:~로부터,about:~에 대하여,up:위로,down:아래로,yes:네,no:아니요,please:부탁해요,hello:안녕,goodbye:잘 가,name:이름,age:나이,money:돈,dream:꿈,idea:생각,problem:문제,game:게임,sport:운동,soccer:축구,baseball:야구,basketball:농구,movie:영화,song:노래,picture:그림/사진,party:파티,trip:여행,news:소식/뉴스,luck:행운,peace:평화,truth:진실,health:건강,habit:습관,hobby:취미,future:미래,past:과거,present:현재/선물,culture:문화,environment:환경,energy:에너지,experience:경험,language:언어,nature:자연,plan:계획,reason:이유,result:결과,rule:규칙,society:사회,success:성공,effort:노력,courage:용기,respect:존중/존경하다,promise:약속,mistake:실수,secret:비밀,example:예시,difference:차이,government:정부,law:법,war:전쟁,election:선거,vote:투표하다,citizen:시민,economy:경제,pollution:오염,recycle:재활용하다,protect:보호하다,discover:발견하다,invent:발명하다,explain:설명하다,compare:비교하다,decide:결정하다,improve:향상시키다,increase:증가하다,decrease:감소하다
+=====
+국어|"안 (  )요"에 들어갈 알맞은 말은?|돼|되/됀/대|'해'를 넣어 말이 되면 '돼'야.
+국어|밑줄 친 말 중 맞는 것은?|왠지 기분이 좋다|웬지 기분이 좋다/왠일이니/왠만하면|'왜인지'를 줄인 말이 '왠지'야.
+국어|움직임을 나타내는 품사는?|동사|명사/부사/조사|'먹다, 뛰다'가 동사야.
+국어|'새 신발'에서 '새'의 품사는?|관형사|부사/형용사/명사|명사 앞에서 꾸며 주는 관형사야.
+국어|"동생이 밥을 먹는다"에서 목적어는?|밥을|동생이/먹는다/없다|'무엇을'에 해당하는 말이야.
+국어|'내 마음은 호수요'에 쓰인 표현은?|은유법|직유법/의인법/의성어|'무엇은 무엇이다'로 빗댄 은유법이야.
+국어|'별처럼 빛나는 눈'에 쓰인 표현은?|직유법|은유법/의인법/반복법|'처럼'을 썼으니 직유법이야.
+국어|'같이'의 바른 발음은?|[가치]|[가티]/[갇이]/[가지]|구개음화로 [가치]라고 읽어.
+국어|의태어는 무엇일까?|엉금엉금|멍멍/쿵쿵/짹짹|모양이나 움직임을 흉내 낸 말이야.
+국어|소설 구성의 세 요소가 아닌 것은?|제목|인물/사건/배경|인물, 사건, 배경이 세 요소야.
+국어|자기 주장을 밝혀 설득하는 글은?|논설문|설명문/일기/기행문|논설문은 주장과 까닭을 써.
+국어|문제의 답을 (  ). 알맞은 말은?|맞히다|맞추다/마치다/맞치다|답은 맞히고, 퍼즐은 맞춰.
+국어|'나이'의 높임말은?|연세|진지/성함/댁|'진지'는 밥, '성함'은 이름의 높임말이야.
+국어|「진달래꽃」을 쓴 시인은?|김소월|윤동주/이육사/정지용|김소월의 대표 시야.
+국어|국어의 품사는 모두 몇 가지일까?|아홉 가지|다섯 가지/일곱 가지/열두 가지|명사부터 감탄사까지 아홉 가지야.
+사회|나라의 법을 만드는 곳은?|국회|법원/정부/경찰서|입법부인 국회가 법을 만들어.
+사회|선거의 네 원칙이 아닌 것은?|공개 선거|보통 선거/평등 선거/비밀 선거|보통, 평등, 직접, 비밀이 원칙이야.
+사회|우리나라에서 투표할 수 있는 나이는?|만 18세|만 16세/만 20세/만 21세|만 18세부터야.
+사회|사려는 사람이 늘면 물건값은 보통 어떻게 될까?|오른다|내린다/없어진다/그대로다|수요가 늘면 값이 오르기 쉬워.
+사회|적도의 위도는?|0도|90도/45도/180도|지구 가운데를 도는 위도 0도 선이야.
+사회|지도에서 높이가 같은 곳을 이은 선은?|등고선|위선/경선/축척|등고선이 촘촘하면 가팔라.
+사회|광역시가 아닌 곳은?|수원|대전/울산/인천|수원은 경기도의 특례시야.
+사회|가장 넓은 바다는?|태평양|대서양/인도양/북극해|태평양이 가장 넓어.
+사회|권력을 입법, 행정, 사법으로 나눈 제도는?|삼권 분립|지방 자치/직접 선거/다당제|서로 살펴 힘이 한곳에 몰리지 않게 해.
+사회|다른 나라에 물건을 파는 것은?|수출|수입/소비/저축|사 오는 것은 수입이야.
+사회|나라의 최고 기본법은?|헌법|민법/형법/조례|모든 법은 헌법에 맞아야 해.
+사회|우리나라 땅의 모양으로 맞는 것은?|동쪽이 높고 서쪽이 낮다|서쪽이 높고 동쪽이 낮다/모두 평평하다/남쪽이 가장 높다|그래서 큰 강이 주로 서쪽과 남쪽으로 흘러.
+사회|독도가 있는 바다는?|동해|서해/남해/동중국해|독도는 동해에 있어.
+사회|호주의 수도는?|캔버라|시드니/멜버른/브리즈번|시드니가 아니라 캔버라야!
+사회|경도 몇 도마다 1시간 차이가 날까?|15도|10도/30도/45도|360도를 24시간으로 나누면 15도야.
+과학|물이 끓는 온도는 보통 몇 도?|100도|0도/50도/200도|보통 100도에서 끓어.
+과학|식물이 빛으로 양분을 만드는 일은?|광합성|호흡/증산/소화|엽록체에서 광합성이 일어나.
+과학|태양계에서 가장 큰 행성은?|목성|토성/지구/금성|목성은 지름이 지구의 약 11배야.
+과학|척추동물이 아닌 것은?|오징어|개구리/참새/상어|오징어는 등뼈가 없어.
+과학|공기 중에 가장 많은 기체는?|질소|산소/이산화탄소/수소|질소가 약 78퍼센트야.
+과학|소금물에서 소금은 무엇일까?|용질|용매/용액/혼합|녹는 물질이 용질이야.
+과학|푸른 리트머스 종이를 붉게 바꾸는 것은?|산성 용액|염기성 용액/중성 용액/순수한 물|식초 같은 산성 용액이야.
+과학|버스가 갑자기 멈출 때 몸이 앞으로 쏠리는 까닭은?|관성|마찰력/부력/자기력|움직이던 몸이 계속 가려고 해.
+과학|지구가 스스로 도는 것은?|자전|공전/회귀/세차|자전 때문에 낮과 밤이 생겨.
+과학|피를 온몸으로 보내는 기관은?|심장|허파/간/콩팥|심장이 펌프처럼 뛰어.
+과학|물이 수증기가 되는 것은?|기화|응고/액화/융해|액체가 기체로 되는 게 기화야.
+과학|화성암은 무엇일까?|현무암|석회암/사암/대리암|현무암은 마그마가 식어 만들어졌어.
+과학|힘의 단위는?|뉴턴(N)|와트(W)/볼트(V)/줄(J)|과학자 뉴턴의 이름에서 왔어.
+과학|곤충의 다리는 몇 개?|6개|4개/8개/10개|거미는 8개라서 곤충이 아니야.
+과학|보름달 다음에 보이는 달은?|하현달|상현달/초승달/반달 없음|보름달 뒤에 하현달, 그믐달이 와.
+역사|우리나라 역사에서 처음 세워진 나라는?|고조선|고구려/신라/부여|단군왕검이 세웠다고 전해져.
+역사|고구려를 세운 사람은?|주몽|온조/박혁거세/왕건|동명성왕이라고도 해.
+역사|살수대첩을 이끈 장군은?|을지문덕|강감찬/연개소문/이순신|612년에 수나라를 물리쳤어.
+역사|삼국 통일을 마무리한 신라의 왕은?|문무왕|진흥왕/법흥왕/경순왕|676년에 당나라를 몰아냈어.
+역사|발해를 세운 사람은?|대조영|견훤/궁예/장보고|698년에 세웠어.
+역사|고려를 세운 사람은?|왕건|이성계/견훤/최영|918년에 고려를 세웠어.
+역사|귀주대첩을 이끈 장군은?|강감찬|서희/윤관/권율|1019년에 거란을 물리쳤어.
+역사|훈민정음을 만든 왕은?|세종|태종/성종/정조|1443년에 만들었어.
+역사|임진왜란이 일어난 해는?|1592년|1392년/1636년/1910년|'일오구이'로 외워 봐!
+역사|수원 화성을 지은 왕은?|정조|영조/태조/고종|정약용의 거중기가 쓰였어.
+역사|3·1 운동이 일어난 해는?|1919년|1910년/1945년/1950년|그해 임시 정부도 세워졌어.
+역사|신석기 시대의 대표 유물은?|빗살무늬 토기|비파형 동검/고려청자/측우기|신석기 때 농사도 시작됐어.
+역사|백제의 전성기를 이끈 왕은?|근초고왕|의자왕/무령왕/온조왕|4세기에 땅을 크게 넓혔어.
+역사|조선의 기본 법전은?|경국대전|목민심서/동의보감/삼국사기|성종 때 완성됐어.
+역사|광복을 맞은 날은?|1945년 8월 15일|1948년 8월 15일/1919년 3월 1일/1950년 6월 25일|1948년 8월 15일은 정부 수립일이야.
